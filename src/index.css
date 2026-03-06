@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gov-ink-900;
+    background: linear-gradient(
+      135deg,
+      theme(colors.gov.saffron.100) 0%,
+      #ffffff 42%,
+      theme(colors.gov.green.100) 100%
+    );
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .gov-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gov-tricolor-strip {
+    @apply w-full h-1;
+    background: linear-gradient(90deg, theme(colors.gov.saffron.500) 0%, theme(colors.gov.saffron.500) 33%, #ffffff 33%, #ffffff 66%, theme(colors.gov.green.500) 66%, theme(colors.gov.green.500) 100%);
+  }
+
+  .gov-flagwash-surface {
+    @apply rounded-2xl border border-gov-ink-100 overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      theme(colors.gov.saffron.100) 0%,
+      rgba(255, 255, 255, 0.86) 42%,
+      theme(colors.gov.green.100) 100%
+    );
+  }
+
+  .gov-nav {
+    @apply bg-white text-gov-ink-900 shadow-sm sticky top-0 z-50 border-b border-gov-ink-100;
+  }
+
+  .gov-nav-button {
+    @apply flex items-center space-x-2 p-2 rounded-lg transition-colors text-gov-ink-800 hover:bg-gov-ink-50;
+  }
+
+  .gov-nav-button-active {
+    @apply bg-gov-ink-50 text-gov-ink-900 ring-1 ring-inset ring-gov-ink-200;
+  }
+
+  .gov-card {
+    @apply bg-white rounded-xl shadow-sm border border-gov-ink-100 overflow-hidden transition-all duration-300 hover:shadow-md;
+  }
+
+  .gov-button-primary {
+    @apply bg-gov-ashoka-900 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:bg-gov-ashoka-800 focus:ring-4 focus:ring-gov-ashoka-100;
+  }
+
+  .gov-button-secondary {
+    @apply bg-white text-gov-ink-900 border border-gov-ink-200 px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:bg-gov-ink-50 focus:ring-4 focus:ring-gov-ink-100;
+  }
+
+  .gov-badge {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .gov-badge-pending { @apply bg-red-100 text-red-700; }
+  .gov-badge-progress { @apply bg-gov-saffron-100 text-gov-saffron-800; }
+  .gov-badge-resolved { @apply bg-green-100 text-green-700; }
+  .gov-badge-acknowledged { @apply bg-gov-ashoka-100 text-gov-ashoka-800; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
